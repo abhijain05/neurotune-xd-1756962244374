@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  xmlns:richtexteditor="sap.ui.richtexteditor"
+  xmlns:viz="sap.viz.ui5"
+  controllerName="preview.app.controller.EmployeeFormView"
+  displayBlock="true">
+  <Page title="EmployeeFormView" enableScrolling="true">
+    <content>
+      <Page id="page_8r0q6kar" title="EmployeeForm">
+        <form:SimpleForm id="simpleform_fsch601c" editable="true" layout="ResponsiveGridLayout">
+          <Label id="label_djqvseyv" text="Employee ID"/>
+          <Input id="input_edoc6zsw" placeholder="Employee ID" value="{/employeeid}"/>
+          <Label id="label_ntbsilz0" text="First Name"/>
+          <Input id="input_i3hqd868" placeholder="First Name" value="{/firstname}"/>
+          <Label id="label_xz5ga8hb" text="Last Name"/>
+          <Input id="input_6ddaqxc5" placeholder="Last Name" value="{/lastname}"/>
+          <Label id="label_b8zghqwk" text="Department"/>
+          <Input id="input_u2swpgg1" placeholder="Department" value="{/department}"/>
+          <Label id="label_lfvvostz" text="Salary"/>
+          <Input id="input_zgdg1svu" placeholder="Salary" value="{/salary}"/>
+          <Label id="label_0nkq4xgw" text="Hire Date"/>
+          <Button id="button_ednfsf56" text="Save" type="Emphasized"/>
+        </form:SimpleForm>
+      </Page>
+    </content>
+  </Page>
+</mvc:View>

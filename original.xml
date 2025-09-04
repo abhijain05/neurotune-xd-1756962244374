@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="EmployeeFormView">
+    <Title>Employee Form</Title>
+    <FormContainer id="formContainer">
+      <FormElement id="formElement1">
+        <Label id="lblEmployeeID" text="Employee ID"/>
+        <InputField id="txtEmployeeID" value="{/Employee/ID}"/>
+      </FormElement>
+      <FormElement id="formElement2">
+        <Label id="lblFirstName" text="First Name"/>
+        <InputField id="txtFirstName" value="{/Employee/FirstName}"/>
+      </FormElement>
+      <FormElement id="formElement3">
+        <Label id="lblLastName" text="Last Name"/>
+        <InputField id="txtLastName" value="{/Employee/LastName}"/>
+      </FormElement>
+      <FormElement id="formElement4">
+        <Label id="lblDepartment" text="Department"/>
+        <DropDownByKey id="ddDepartment" key="{/Employee/Department}" text="{/Employee/DepartmentText}" >
+          <!--  Populate with Department data in controller -->
+        </DropDownByKey>
+      </FormElement>
+      <FormElement id="formElement5">
+        <Label id="lblSalary" text="Salary"/>
+        <InputField id="txtSalary" value="{/Employee/Salary}" type="NUMBER"/>
+      </FormElement>
+      <FormElement id="formElement6">
+        <Label id="lblHireDate" text="Hire Date"/>
+        <InputField id="txtHireDate" value="{/Employee/HireDate}" type="DATE"/>
+      </FormElement>
+
+    </FormContainer>
+    <Button id="btnSave" text="Save" press="onSave"/>
+    <MessageArea id="msgArea"/>
+  </View>
+  <Controller name="EmployeeFormViewController">
+    <!--  Methods -->
+    <Method name="onSave">
+      <!--Save Employee Data -->
+      <Source>
+        <![CDATA[
+          //Implementation to save employee data to backend
+          try{
+            wdContext.nodeEmployee().currentEmployeeElement().save();
+            wdComponentAPI.getMessageManager().reportSuccess("Employee saved successfully!");
+          } catch (Exception e){
+            wdComponentAPI.getMessageManager().reportException(e, true);
+          }
+        ]]>
+      </Source>
+    </Method>
+      <Method name="wdDoInit">
+          <Source><![CDATA[
+            //Initialize context and populate dropdown
+            wdContext.nodeEmployee().bind(wdContext.createEmployee());
+            //Populate DropDownByKey for Department.  Fetch data from backend.
+            IPrivateEmployeeFormView view = (IPrivateEmployeeFormView) view;
+            IWDAttributeInfo deptAttr = wdContext.getNodeInfo().getAttribute("Department");
+            WDProperties deptValues = getDepartments(); //Replace with your backend fetch
+            view.getDDDepartment().setWDProperties(deptValues);
+          ]]></Source>
+      </Method>
+
+        <Method name="getDepartments">
+            <Source><![CDATA[
+              // Fetch department data from backend system.  Replace with actual implementation.
+              WDProperties deptProps = wdComponentAPI.getWebDynproApplication().getWDProperties();
+              deptProps.put("DEPT1", "Sales");
+              deptProps.put("DEPT2", "Marketing");
+              deptProps.put("DEPT3", "IT");
+              return deptProps;
+            ]]>
+        </Source>
+    </Method>
+  </Controller>
+</WebDynpro>
